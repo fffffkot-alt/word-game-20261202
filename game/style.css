@@ -1,0 +1,120 @@
+/* SPARKCHAIN — warm dark table, amber spark, big readable type. No web fonts: system stack only. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: #171208 radial-gradient(1200px 700px at 50% -10%, #2b1f0e 0%, #171208 60%);
+  color: #f5ead2;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  min-height: 100vh;
+}
+#app { max-width: 920px; margin: 0 auto; padding: 18px 24px 32px; }
+.screen { text-align: center; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- title ---------- */
+.title-spark { font-size: 36px; color: #ffb020; line-height: 1; text-shadow: 0 0 24px rgba(255, 176, 32, .8); }
+.game-title { font-size: 56px; letter-spacing: 6px; margin: 4px 0 2px; font-weight: 800; }
+.spark-word { color: #ffb020; text-shadow: 0 0 18px rgba(255, 176, 32, .55); }
+.tagline { font-size: 18px; color: #d8c9a8; margin: 0 0 16px; }
+
+.rules-panel {
+  background: #221a10; border: 1px solid #4a3a1c; border-radius: 14px;
+  padding: 14px 26px 10px; text-align: left; margin: 0 auto 18px; max-width: 760px;
+}
+.rules-panel h2 { margin: 0 0 8px; font-size: 21px; color: #ffb020; text-align: center; letter-spacing: 1px; }
+.rules { margin: 0; padding-left: 24px; font-size: 16px; line-height: 1.5; }
+.rules li { margin-bottom: 6px; }
+.spark-inline { color: #ffb020; }
+.controls { font-size: 16px; border-top: 1px solid #4a3a1c; padding-top: 12px; margin: 12px 0 6px; }
+.controls kbd {
+  background: #3a2d17; border: 1px solid #6b5426; border-bottom-width: 3px;
+  border-radius: 5px; padding: 1px 7px; font-family: inherit; font-size: 14px;
+}
+.twist { font-size: 15px; color: #c9a86a; font-style: italic; margin: 6px 0 4px; }
+.best-line { color: #d8c9a8; font-size: 16px; margin-top: 10px; }
+
+/* ---------- buttons ---------- */
+.big-btn {
+  background: #ffb020; color: #241a05; border: none; border-radius: 12px;
+  font-size: 22px; font-weight: 700; padding: 12px 42px; cursor: pointer; letter-spacing: 1px;
+  box-shadow: 0 4px 0 #a86f00, 0 8px 22px rgba(0, 0, 0, .45);
+}
+.big-btn:hover { background: #ffc44d; }
+.big-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #a86f00; }
+.small-btn {
+  background: transparent; color: #d8c9a8; border: 1px solid #6b5426; border-radius: 8px;
+  font-size: 14px; padding: 7px 14px; cursor: pointer; margin: 4px;
+}
+.small-btn:hover { border-color: #ffb020; color: #ffb020; }
+.submit-btn {
+  background: #ffb020; color: #241a05; border: none; border-radius: 10px;
+  font-size: 20px; font-weight: 700; padding: 12px 26px; cursor: pointer;
+}
+.submit-btn:hover { background: #ffc44d; }
+
+/* ---------- play HUD ---------- */
+.hud { display: flex; justify-content: center; gap: 18px; margin-bottom: 18px; flex-wrap: wrap; }
+.hud-item {
+  background: #221a10; border: 1px solid #4a3a1c; border-radius: 10px;
+  min-width: 118px; padding: 8px 14px;
+}
+.hud-label { display: block; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #c9a86a; }
+.hud-value { display: block; font-size: 30px; font-weight: 800; line-height: 1.1; }
+.hud-value.low { color: #ff5a4d; animation: blink 1s steps(2) infinite; }
+@keyframes blink { 50% { opacity: .45; } }
+
+.play-main { display: flex; gap: 18px; justify-content: center; align-items: stretch; margin-bottom: 18px; }
+.spark-box {
+  background: #2b1c07; border: 2px solid #ffb020; border-radius: 14px;
+  padding: 14px 22px; min-width: 240px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  box-shadow: 0 0 26px rgba(255, 176, 32, .18);
+}
+.spark-label { font-size: 13px; letter-spacing: 3px; color: #ffb020; font-weight: 700; }
+.spark-letter { font-size: 92px; font-weight: 900; line-height: 1; color: #ffd166; text-shadow: 0 0 30px rgba(255, 176, 32, .65); }
+.spark-count { font-size: 14px; color: #d8c9a8; margin-top: 4px; }
+.need-start { font-size: 15px; color: #f5ead2; margin-top: 8px; font-weight: 600; }
+.need-start .need-letter { color: #ffb020; font-size: 20px; }
+
+.chain-box {
+  background: #221a10; border: 1px solid #4a3a1c; border-radius: 14px;
+  padding: 12px 20px; flex: 1; max-width: 480px; text-align: left; min-height: 190px;
+}
+.chain-box h2 { margin: 0 0 6px; font-size: 18px; color: #ffb020; letter-spacing: 1px; }
+.chain-list { margin: 0; padding: 0; list-style: none; font-size: 18px; line-height: 1.5; max-height: 168px; overflow: hidden; }
+.chain-list li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chain-list li .chain-num { color: #8a7648; font-size: 14px; margin-right: 8px; }
+.chain-list li .chain-word { font-weight: 700; }
+.chain-list li .chain-pts { color: #7fc96b; font-size: 15px; margin-left: 8px; }
+.chain-list li:last-child .chain-word { color: #ffd166; }
+.chain-empty { color: #8a7648; font-style: italic; font-size: 16px; margin: 8px 0; }
+
+.input-row { display: flex; gap: 12px; justify-content: center; margin-bottom: 10px; }
+#word-input {
+  width: 420px; max-width: 62vw; font-size: 26px; padding: 10px 16px; border-radius: 10px;
+  border: 2px solid #6b5426; background: #241c0f; color: #f5ead2; outline: none; text-transform: lowercase;
+}
+#word-input:focus { border-color: #ffb020; box-shadow: 0 0 0 3px rgba(255, 176, 32, .25); }
+.feedback { min-height: 28px; font-size: 18px; font-weight: 600; margin: 4px 0 8px; }
+.feedback.good { color: #7fc96b; }
+.feedback.bad { color: #ff5a4d; }
+.rules-line { font-size: 14px; color: #a68f63; margin: 0 0 10px; }
+.play-buttons { margin-top: 6px; }
+
+/* ---------- end screen ---------- */
+.end-title { font-size: 52px; margin: 10px 0 4px; color: #ffb020; }
+.stats {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+  max-width: 640px; margin: 20px auto;
+}
+.stat { background: #221a10; border: 1px solid #4a3a1c; border-radius: 10px; padding: 12px 8px; }
+.stat-label { display: block; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #c9a86a; }
+.stat-value { display: block; font-size: 30px; font-weight: 800; margin-top: 2px; word-break: break-word; }
+.end-chain-words { font-size: 16px; color: #d8c9a8; max-width: 640px; margin: 0 auto 20px; line-height: 1.6; }
+.end-chain-words b { color: #ffd166; }
+
+@media (max-width: 700px) {
+  .game-title { font-size: 44px; }
+  .play-main { flex-direction: column; align-items: center; }
+  .spark-letter { font-size: 64px; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+}
